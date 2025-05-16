@@ -9,8 +9,16 @@ import java.text.DecimalFormat;
  */
 public class Vector2 implements Comparable<Vector2>{
 	
+	
+	
+	// VARIABLES
+	
 	private double x;
 	private double y;
+	
+	
+	
+	// CONSTRUCTORS
 	
 	public Vector2() {
 		x=0;
@@ -20,11 +28,30 @@ public class Vector2 implements Comparable<Vector2>{
 	public Vector2(double x, double y) {
 		this.x = x;
 		this.y = y;
+		NaNCheck();
 	}
 	
 	public Vector2(double[] vec) {
 		x = vec[0];
 		y = vec[1];
+		NaNCheck();
+	}
+	
+	
+	
+	// UTILITY METHODS
+	
+	/**
+	 * A function that checks if either of the component vectors are NaN and changes them to 0.
+	 * This is an internal function that is used by other methods to ensure NaNs aren't stored in the vector.
+	 */
+	private void NaNCheck() {
+		if(Double.isNaN(x)) {
+			x = 0;
+		}
+		if(Double.isNaN(y))	{
+			y = 0;
+		}
 	}
 	
 	
@@ -92,10 +119,12 @@ public class Vector2 implements Comparable<Vector2>{
 	
 	public void setX(double x) {
 		this.x = x;
+		NaNCheck();
 	}
 	
 	public void setY(double y) {
 		this.y = y;
+		NaNCheck();
 	}
 	
 	/**
@@ -118,6 +147,26 @@ public class Vector2 implements Comparable<Vector2>{
 			y += vec2.getY();
 		}
 		
+		NaNCheck();
+
+		return this;
+	}
+	
+	/**
+	 * This is an overloaded version of the regular add function that takes a single @Vector2. The purpose of this function is to
+	 * cut down on unnecessary creations of new @Vector2 objects.
+	 * @param vec2 a double array representing a 2D vector.
+	 * @return Returns a self reference.
+	 */
+	public Vector2 add(double[] vec2) {
+		
+		if(vec2 != null) {
+			x += vec2[0];
+			y += vec2[1];
+		}
+		
+		NaNCheck();
+
 		return this;
 	}
 	
@@ -132,6 +181,43 @@ public class Vector2 implements Comparable<Vector2>{
 		double y = vec1.getY() + vec2.getY();
 		return new Vector2(x, y);
 	}
+
+	/**
+	 * Adds two vectors together and returns a new vector.
+	 * @param vec1 first vector
+	 * @param vec2 second vector
+	 * @return A new vector with representing the sum of the two inputs.
+	 */
+	public static Vector2 add(Vector2 vec1, double[] vec2) {
+		double x = vec1.getX() + vec2[0];
+		double y = vec1.getY() + vec2[1];
+		return new Vector2(x, y);
+	}
+
+	/**
+	 * Adds two vectors together and returns a new vector.
+	 * @param vec1 first vector
+	 * @param vec2 second vector
+	 * @return A new vector with representing the sum of the two inputs.
+	 */
+	public static Vector2 add(double[] vec1, Vector2 vec2) {
+		double x = vec1[0] + vec2.getX();
+		double y = vec1[1] + vec2.getY();
+		return new Vector2(x, y);
+	}
+	
+	/**
+	 * Adds two vectors together and returns a new vector.
+	 * @param vec1 first vector
+	 * @param vec2 second vector
+	 * @return A new vector with representing the sum of the two inputs.
+	 */
+	public static Vector2 add(double[] vec1, double[] vec2) {
+		double x = vec1[0] + vec2[0];
+		double y = vec1[1] + vec2[1];
+		return new Vector2(x, y);
+	}
+
 	
 	/**
 	 * Scales this vector by the amount specified.
@@ -141,6 +227,9 @@ public class Vector2 implements Comparable<Vector2>{
 	public Vector2 scalarProduct(double scale) {
 		x *= scale;
 		y *= scale;
+		
+		NaNCheck();
+		
 		return this;
 	}
 	
@@ -152,6 +241,16 @@ public class Vector2 implements Comparable<Vector2>{
 	 */
 	public static Vector2 scalarProduct(Vector2 vec, double scale) {
 		return new Vector2(vec.getX() * scale, vec.getY() * scale);
+	}
+
+	/**
+	 * A static variant of the scalarProduct function that creates a new vector that has been scaled.
+	 * @param vec vector to be scaled
+	 * @param scale the scalar to be applied
+	 * @return A new vector representing the a scaled version of the original vector.
+	 */
+	public static Vector2 scalarProduct(double[] vec, double scale) {
+		return new Vector2(vec[0] * scale, vec[1] * scale);
 	}
 	
 	/**
@@ -176,6 +275,9 @@ public class Vector2 implements Comparable<Vector2>{
 		double mag = this.magnitude();
 		x /= mag;
 		y /= mag;
+
+		NaNCheck();
+
 		return this;
 	}
 
@@ -207,6 +309,7 @@ public class Vector2 implements Comparable<Vector2>{
 	public String toString() {
 		DecimalFormat tempFormat = new DecimalFormat("#.00");
 		return "<" + tempFormat.format(x) + ", " + tempFormat.format(y) + ">";
+//		return "<" + x + ", " + y + ">";
 	}
 	
 	/**
@@ -215,6 +318,18 @@ public class Vector2 implements Comparable<Vector2>{
 	 */
 	public Vector2 copy() {
 		return new Vector2(x, y);
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		if(obj.getClass() != Vector2.class) {
+			return false;
+		}
+		Vector2 temp = (Vector2) obj;
+		if(x == temp.getX() && y == temp.getY()) {
+			return true;
+		}
+		return false;
 	}
 	
 }

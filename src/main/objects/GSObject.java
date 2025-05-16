@@ -1,11 +1,25 @@
 package main.objects;
 
+import java.awt.Graphics;
+import java.util.List;
+
+import main.graphics.GraphicsPositionTransformer;
+
 /**
  * This is the parent class of all objects that can appear in the gravity simulation, including playable ones.
  */
 public abstract class GSObject {
 	
+	
+	// VARIABLES
+	
 	private static int ID=0;
+
+	protected boolean debug = false;
+
+	
+	
+	// ABSTRACT METHODS
 	
 	public abstract double getMass();
 	
@@ -13,9 +27,42 @@ public abstract class GSObject {
 	
 	public abstract double[] getVel();
 	
+	/**
+	 * This function moves the object forward by 1 physics step.
+	 * @return The position of this object.
+	 */
 	public abstract double[] step();
 	
-	public int getID() {
+	/**
+	 * This function calculates the acceleration due to gravity based on all other physics objects.
+	 * @param objs A list of all physics objects in play.
+	 * @return A vector representing this acceleration.
+	 */
+	public abstract double[] accelerateG(List<GSObject> objs);
+	
+	/**
+	 * This sets the variable debug. Currently it makes objects print their own info to the console when their draw function is called.
+	 * @param debug True for debug mode, false to turn off debug mode.
+	 */
+	public void setDebug(boolean debug) {
+		this.debug = debug;
+	}
+	
+	/**
+	 * The function that allows for the @GSGraphics object to draw any object.
+	 * @param g
+	 */
+	public abstract void draw(Graphics g, GraphicsPositionTransformer gpt);
+	
+	
+	
+	// NON-ABSTRACT METHODS
+	
+	/**
+	 * A function that grabs a new ID from the ID variable. The function should be overridden for any non abstract child classes.
+	 * @return a new ID.
+	 */
+	protected int getID() {
 		return ID++;
 	}
 	

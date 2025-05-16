@@ -1,9 +1,12 @@
 package main.objects;
 
+import java.awt.Color;
+import java.awt.Graphics;
 import java.util.Iterator;
 import java.util.List;
 
 import main.datastructures.Vector2;
+import main.graphics.GraphicsPositionTransformer;
 
 /**
  * This is the parent object of all gravity simulation objects.
@@ -14,12 +17,13 @@ public class SimpleObject extends GSObject{
 	// I should have mass, radius(can be replaced with a more precise definition), position, and a velocity vector
 	
 	private double mass; // This is for any acceleration calculations.
-	private double radius; // This is used for the hitbox.
+	private double radius; // This is used for the hit-box, and for drawing the object.
 	private Vector2 pos;
 	private Vector2 vel;
 	private Vector2 acc = new Vector2();
 	private double timeStep = 1.0; // Allows for adjustment for lower refresh rates. (Does not work as intended atm)
 	private int ID; // Set from a private ID in the super class.
+	private Color color = Color.BLACK;
 	
 	private final double G = 500.0; // This is just a temporary spot for the gravitational constant.
 	
@@ -102,7 +106,16 @@ public class SimpleObject extends GSObject{
 			return new Vector2(0,0);
 		}
 		double[] objPos = obj.getPos();
+//		System.out.print("-> this: " + this + "-> obj: " + obj);
 		Vector2 dir = (new Vector2(objPos[0] - pos.getX(), objPos[1] - pos.getY())).unitVector();
+		if(Double.isNaN(dir.getX())) {
+			dir.setX(0);
+		}
+		if(Double.isNaN(dir.getY())) {
+			dir.setY(0);
+		}
+//		System.out.println("-> Vector dir: " + dir);
+//		System.out.println("-> distance: " + this.distance(obj) + "\n");
 		
 		double magnitude = G * obj.getMass() / Math.pow(this.distance(obj), 2);
 		return dir.scalarProduct((magnitude));
@@ -146,12 +159,33 @@ public class SimpleObject extends GSObject{
 	}
 	
 	public void setTimeStep(double timeStep) {
+		if(timeStep == 0.0) {
+			throw new ArithmeticException("Cannot have a time step of 0!");
+		}
 		this.timeStep = timeStep;
+	}
+	
+	public void setColor(Color nColor) {
+		color = nColor;
 	}
 	
 	@Override
 	public int getID() {
 		return ID;
+	}
+
+	@Override
+	public void draw(Graphics g, GraphicsPositionTransformer gpt) {
+		if(debug) {
+			System.out.println(this);
+		}
+
+		g.setColor(color);
+		
+		double[] screenPos = gpt.transform(getPos());
+		double scale = gpt.getScale();
+		
+		g.drawOval((int)(screenPos[0]-radius*scale), (int)(screenPos[1]-radius*scale), (int)(2*radius*scale), (int)(2*radius*scale));
 	}
 	
 //	public void delete() {
