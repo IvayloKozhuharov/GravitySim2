@@ -125,9 +125,20 @@ public class CameraTargeter extends PinnedObject{
 		
 		return;
 		
-//		g.setColor(super.getColor());
-//		g.drawLine((int) (super.getPos()[0]-super.getRadius()), (int) (super.getPos()[1]), (int) (super.getPos()[0]+super.getRadius()), (int) (super.getPos()[1]));
-//		g.drawLine((int) (super.getPos()[0]), (int) (super.getPos()[1]-super.getRadius()), (int) (super.getPos()[0]), (int) (super.getPos()[1]+super.getRadius()));
+	}
+	
+	public int getTarget() {
+		return target;
+	}
+	
+	public boolean setTarget(int target) {
+		if(target < 0 || target > objs.size()-1) {
+			return false;
+		}
+		
+		this.target = target;
+		
+		return true;
 	}
 
 }

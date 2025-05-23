@@ -3,6 +3,7 @@ package main.graphics;
 import java.awt.event.ActionEvent;
 import java.util.List;
 import javax.swing.AbstractAction;
+import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
 import main.datastructures.Vector2;
@@ -21,7 +22,7 @@ public class GraphicsPositionTransformer {
 	private GSGraphics graphics;
 	
 	// CONTROL VARIABLES
-	int mode = 2; // 0 is for stationary camera / 1 is for follow target / 2 is for follow common center of mass.
+	int mode = 0; // 0 is for stationary camera / 1 is for follow target / 2 is for follow common center of mass.
 	boolean keyControl = false; // May be vestigial.
 	
 	public GraphicsPositionTransformer(List<GSObject> objsIn, GSGraphics graphics) {
@@ -29,7 +30,7 @@ public class GraphicsPositionTransformer {
 		objs = objsIn;
 		this.graphics = graphics;
 		cam1 = new CameraTargeter(new Vector2(graphics.getFrame().getWidth()/2, graphics.getFrame().getHeight()/2), false, 0, objs);
-		cam1.setDebug(true);
+//		cam1.setDebug(true);
 		objs.add(cam1);
 		keySetup();
 	}
@@ -39,11 +40,14 @@ public class GraphicsPositionTransformer {
 		objs = objsIn;
 		this.graphics = graphics;
 		cam1 = new CameraTargeter(Vector2.add(shift, new Vector2(graphics.getFrame().getWidth()/2, graphics.getFrame().getHeight()/2)), false, 0, objs);
-		cam1.setDebug(true);
+//		cam1.setDebug(true);
 		objs.add(cam1);
 		keySetup();
 	}
 	
+	/**
+	 * This is an internal function that sets up the key bindings. This functionality should eventually be done from a key-bindings file.
+	 */
 	private void keySetup() {
 
 		AbstractAction modePlus = new AbstractAction() {
@@ -82,18 +86,92 @@ public class GraphicsPositionTransformer {
 			
 		};
 		
-		graphics.getInputMap().put(KeyStroke.getKeyStroke(']'), "modePlus");
-		graphics.getInputMap().put(KeyStroke.getKeyStroke('['), "modeMinus");
+		AbstractAction targetPlus = new AbstractAction() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				
+				System.out.println("The button > was pressed!");
+				
+				int targetCam = cam1.getTarget();
+				if(targetCam >= objs.size()-2) {
+					cam1.setTarget(0);
+				}
+				
+				else {
+					cam1.setTarget(targetCam+1);
+				}
+				
+			}
+		};
+		
+		AbstractAction targetMinus = new AbstractAction() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				
+				System.out.println("The button < was pressed!");
+				
+				int targetCam = cam1.getTarget();
+				if(targetCam <= 0) {
+					cam1.setTarget(objs.size()-2);
+				}
+				
+				else {
+					cam1.setTarget(targetCam-1);
+				}
+				
+			}
+		};
+		
+		AbstractAction zoomIn = new AbstractAction() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				System.out.println("The button + was pressed!");
+				
+				addScale(0.1);
+				
+			}
+		};
+		
+		AbstractAction zoomOut = new AbstractAction() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				System.out.println("The button - was pressed!");
+				
+				if(getScale() <= 0.1) {
+					return;
+				}
+				
+				addScale(-0.1);
+				
+			}
+		};
+		
+		graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(']'), "modePlus");
+		graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('['), "modeMinus");
+		graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('.'), "targetPlus");
+		graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(','), "targetMinus");
+		graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('='), "zoomIn");
+		graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('-'), "zoomOut");
 		
 		graphics.getActionMap().put("modePlus", modePlus);
 		graphics.getActionMap().put("modeMinus", modeMinus);
+		graphics.getActionMap().put("targetPlus", targetPlus);
+		graphics.getActionMap().put("targetMinus", targetMinus);
+		graphics.getActionMap().put("zoomIn", zoomIn);
+		graphics.getActionMap().put("zoomOut", zoomOut);
 		
-		KeyStroke[] keys = graphics.getInputMap().allKeys();
-		for(KeyStroke key : keys) {
-			System.out.println("Key: " + key);
-			System.out.println("Action: " + graphics.getInputMap().get(key));
-			graphics.getActionMap().get(graphics.getInputMap().get(key)).actionPerformed(null);
-		}
+//		KeyStroke[] keys = graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).allKeys();
+//		for(KeyStroke key : keys) {
+//			System.out.println("Key: " + key);
+//			System.out.println("Action: " + graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).get(key));
+//			graphics.getActionMap().get(graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).get(key)).actionPerformed(null);
+//		}
 
 	}
 	
@@ -132,6 +210,17 @@ public class GraphicsPositionTransformer {
 		scale *= scaleMult;
 	}
 	
+	/**
+	 * Multiply the current scale by a scalar. Will throw an Arithmetic Exception if trying to multiply by 0.
+	 * @param scaleAdd The amount to add to the scale.
+	 */
+	public void addScale(double scaleAdd) {
+		if(scale + scaleAdd == 0) {
+			throw new ArithmeticException("Cannot scale by zero!");
+		}
+		scale += scaleAdd;
+	}
+	
 	public double getScale() {
 		return scale;
 	}
@@ -155,55 +244,3 @@ public class GraphicsPositionTransformer {
 	}
 
 }
-
-
-///**
-// * A helper class that listens for keys and changes the mode of the camera when they are pressed.
-// * Planning to make the key-bindings be imported from a file.
-// */
-//class KeySetup implements Runnable{
-//	
-//	int mode = 0; // 0 is for stationary camera / 1 is for follow target / 2 is for follow common center of mass.
-//	boolean keyControl = false;
-//	private CameraTargeter cam1;
-//	
-//	
-//	// Actions for key-binds
-//	
-//	AbstractAction modePlus = new AbstractAction() {
-//
-//		@Override
-//		public void actionPerformed(ActionEvent arg0) {
-//			mode++;
-//			if(mode>2) {
-//				mode = 0;
-//			}
-//			
-//		}
-//		
-//	};
-//
-//	AbstractAction modeMinus = new AbstractAction() {
-//
-//		@Override
-//		public void actionPerformed(ActionEvent arg0) {
-//			mode--;
-//			if(mode<0) {
-//				mode = 2;
-//			}
-//			
-//		}
-//		
-//	};
-//	
-//	public KeySetup(CameraTargeter cam1) {
-//		this.cam1 = cam1;
-//	}
-//	
-//	@Override
-//	public void run() {
-//		// TODO Auto-generated method stub
-//		
-//	}
-//	
-//}

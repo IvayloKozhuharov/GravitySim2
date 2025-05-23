@@ -106,7 +106,7 @@ class GraphicsUpdater implements Runnable {
 			e.printStackTrace();
 		}
 //		timer.startTimer(0);
-		canvas.render();
+		canvas.repaint();
 //		long time1 = timer.reset(0);
 //		Thread printerThread1 = new Thread() {
 //			public void run() {

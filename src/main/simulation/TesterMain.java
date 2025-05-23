@@ -42,7 +42,7 @@ public class TesterMain {
 		testObj1.setColor(Color.BLUE);
 //		testObj1.setDebug(true);
 		testObj2.setTimeStep(timeStep);
-		testObj2.setColor(Color.PINK);
+		testObj2.setColor(Color.ORANGE);
 //		testObj2.setDebug(true);
 		testObj3.setTimeStep(timeStep);
 		testObj3.setColor(Color.RED);
@@ -82,12 +82,12 @@ public class TesterMain {
 		
 //		System.out.println("Width: " + graphics.getFrame().getWidth() + ", Height: " + graphics.getFrame().getHeight());
 		
-		try {
-			Thread.sleep(1000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+//		try {
+//			Thread.sleep(1000);
+//		} catch (InterruptedException e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		}
 		
 //		System.out.println("THIRD CHECKPOINT!!!\n");
 //		for(GSObject obj : objs) {
