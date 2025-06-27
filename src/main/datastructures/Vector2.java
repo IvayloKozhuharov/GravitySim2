@@ -18,6 +18,13 @@ public class Vector2 implements Comparable<Vector2>{
 	
 	
 	
+	// CONSTANTS
+	
+	public static final double[] i = {1, 0};
+	public static final double[] j = {0, 1};
+	
+	
+	
 	// CONSTRUCTORS
 	
 	public Vector2() {
@@ -102,6 +109,14 @@ public class Vector2 implements Comparable<Vector2>{
 		int quadrant = this.quadrant();
 		if(quadrant == 0) {
 			return 0.0;
+		}
+		if(x == 0) {
+			if(y > 0) {
+				return Math.PI/2;
+			}
+			else {
+				return Math.PI*3/2;
+			}
 		}
 		double thetaTan = Math.atan(y/x);
 		if(quadrant == 2 || quadrant == 3) {
@@ -272,6 +287,9 @@ public class Vector2 implements Comparable<Vector2>{
 	 * @return A self reference.
 	 */
 	public Vector2 unitVector() {
+		if(x == 0 && y == 0) {
+			return this;
+		}
 		double mag = this.magnitude();
 		x /= mag;
 		y /= mag;

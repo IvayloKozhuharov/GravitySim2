@@ -24,6 +24,7 @@ public class GraphicsPositionTransformer {
 	// CONTROL VARIABLES
 	int mode = 0; // 0 is for stationary camera / 1 is for follow target / 2 is for follow common center of mass.
 	boolean keyControl = false; // May be vestigial.
+	boolean[] directionKeys = {false, false, false, false}; // Up, Right, Down, Left | Could do binary storage instead if speed is required.
 	
 	public GraphicsPositionTransformer(List<GSObject> objsIn, GSGraphics graphics) {
 		scale = 1;
@@ -46,7 +47,8 @@ public class GraphicsPositionTransformer {
 	}
 	
 	/**
-	 * This is an internal function that sets up the key bindings. This functionality should eventually be done from a key-bindings file.
+	 * This is an internal function that sets up the key bindings.
+	 * This functionality should eventually be able to take key assignments from a key-bindings file.
 	 */
 	private void keySetup() {
 
@@ -55,7 +57,7 @@ public class GraphicsPositionTransformer {
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				
-				System.out.println("The button ] was pressed!");
+//				System.out.println("The button ] was pressed!");
 				
 				mode++;
 				if(mode>2) {
@@ -73,7 +75,7 @@ public class GraphicsPositionTransformer {
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				
-				System.out.println("The button [ was pressed!");
+//				System.out.println("The button [ was pressed!");
 				
 				mode--;
 				if(mode<0) {
@@ -91,7 +93,7 @@ public class GraphicsPositionTransformer {
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				
-				System.out.println("The button > was pressed!");
+//				System.out.println("The button > was pressed!");
 				
 				int targetCam = cam1.getTarget();
 				if(targetCam >= objs.size()-2) {
@@ -110,7 +112,7 @@ public class GraphicsPositionTransformer {
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				
-				System.out.println("The button < was pressed!");
+//				System.out.println("The button < was pressed!");
 				
 				int targetCam = cam1.getTarget();
 				if(targetCam <= 0) {
@@ -129,7 +131,7 @@ public class GraphicsPositionTransformer {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				
-				System.out.println("The button + was pressed!");
+//				System.out.println("The button + was pressed!");
 				
 				addScale(0.1);
 				
@@ -141,7 +143,7 @@ public class GraphicsPositionTransformer {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				
-				System.out.println("The button - was pressed!");
+//				System.out.println("The button - was pressed!");
 				
 				if(getScale() <= 0.1) {
 					return;
@@ -166,6 +168,18 @@ public class GraphicsPositionTransformer {
 		graphics.getActionMap().put("zoomIn", zoomIn);
 		graphics.getActionMap().put("zoomOut", zoomOut);
 		
+		directionKeyPress(KeyStroke.getKeyStroke("UP"), "up", true, 0);
+		directionKeyPress(KeyStroke.getKeyStroke("released UP"), "upR", false, 0);
+		
+		directionKeyPress(KeyStroke.getKeyStroke("RIGHT"), "right", true, 1);
+		directionKeyPress(KeyStroke.getKeyStroke("released RIGHT"), "rightR", false, 1);
+		
+		directionKeyPress(KeyStroke.getKeyStroke("DOWN"), "down", true, 2);
+		directionKeyPress(KeyStroke.getKeyStroke("released DOWN"), "downR", false, 2);
+		
+		directionKeyPress(KeyStroke.getKeyStroke("LEFT"), "left", true, 3);
+		directionKeyPress(KeyStroke.getKeyStroke("released LEFT"), "leftR", false, 3);
+		
 //		KeyStroke[] keys = graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).allKeys();
 //		for(KeyStroke key : keys) {
 //			System.out.println("Key: " + key);
@@ -173,6 +187,62 @@ public class GraphicsPositionTransformer {
 //			graphics.getActionMap().get(graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).get(key)).actionPerformed(null);
 //		}
 
+	}
+	
+	private void directionKeyPress(KeyStroke key, String opName, boolean pressed, int direction) {
+		
+		// direction: 0, 1, 2, 3 = Up, Right, Down, Left
+		
+		if(direction > 3 || direction < 0) {
+			return;
+		}
+		
+		AbstractAction dirKeyAct = new AbstractAction() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				
+//				System.out.println("Key " + key + " was pressed.");
+				
+				directionKeys[direction] = pressed;
+				
+				Vector2 dir = new Vector2();
+				
+				if(directionKeys[0]) {
+					dir.add(Vector2.scalarProduct(Vector2.j, -1));
+				}
+				if(directionKeys[1]) {
+					dir.add(Vector2.i);
+				}
+				if(directionKeys[2]) {
+					dir.add(Vector2.j);
+				}
+				if(directionKeys[3]) {
+					dir.add(Vector2.scalarProduct(Vector2.i, -1));
+				}
+				
+				int mode = (dir.magnitude()==0) ? -1 : (int) ((dir.theta()*8)/(2*Math.PI));
+//				System.out.println("Mode is " + (mode+1) + ", key state is: "
+//				 + directionKeys[0] + ", "
+//				 + directionKeys[1] + ", "
+//				 + directionKeys[2] + ", "
+//				 + directionKeys[3] + ", and angle is: " + dir.theta());
+				
+				if(mode >= 0) {
+					cam1.setMode(mode+3);
+				}
+				else {
+					cam1.setMode(0);
+				}
+			}
+		};
+		
+		graphics.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(key, opName);
+		
+		graphics.getActionMap().put(opName, dirKeyAct);
+		
+//		System.out.println("Key: " + key + ", assigned to " + opName + ", and its directions is " + direction);
+		
 	}
 	
 	public void setShift(Vector2 nShift) {

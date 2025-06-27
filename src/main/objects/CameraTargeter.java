@@ -36,6 +36,10 @@ public class CameraTargeter extends PinnedObject{
 		
 	}
 	
+	public int getMode() {
+		return cameraMode;
+	}
+	
 	@Override
 	public double[] step() {
 		
@@ -61,51 +65,59 @@ public class CameraTargeter extends PinnedObject{
 			break;
 			
 		case 3:
-			// TODO: Move Up
-			double[] tempVel1 = {0.0, -8.0};
-			super.setVel(tempVel1);
+			// TODO: Move Right // 3
+			double[] tempVel2 = {2.0, 0.0};
+			super.setVel(tempVel2);
+			super.step();
 			break;
 			
 		case 4:
-			// TODO: Move Right
-			double[] tempVel2 = {8.0, 0.0};
-			super.setVel(tempVel2);
+			// TODO: Move Right-Down // 4
+			double[] tempVel6 = {2.0/Math.sqrt(2), 2.0/Math.sqrt(2)};
+			super.setVel(tempVel6);
+			super.step();
 			break;
 			
 		case 5:
-			// TODO: Move Down
-			double[] tempVel3 = {0.0, 8.0};
+			// TODO: Move Down // 5
+			double[] tempVel3 = {0.0, 2.0};
 			super.setVel(tempVel3);
+			super.step();
 			break;
 			
 		case 6:
-			// TODO: Move Left
-			double[] tempVel4 = {-8.0, 0.0};
-			super.setVel(tempVel4);
+			// TODO: Move Down-Left // 6
+			double[] tempVel7 = {-2.0/Math.sqrt(2), 2.0/Math.sqrt(2)};
+			super.setVel(tempVel7);
+			super.step();
 			break;
 			
 		case 7:
-			// TODO: Move Up-Right
-			double[] tempVel5 = {8.0/Math.sqrt(2), -8.0/Math.sqrt(2)};
-			super.setVel(tempVel5);
+			// TODO: Move Left // 7
+			double[] tempVel4 = {-2.0, 0.0};
+			super.setVel(tempVel4);
+			super.step();
 			break;
 			
 		case 8:
-			// TODO: Move Right-Down
-			double[] tempVel6 = {8.0/Math.sqrt(2), 8.0/Math.sqrt(2)};
-			super.setVel(tempVel6);
+			// TODO: Move Left-Up // 8
+			double[] tempVel8 = {-2.0/Math.sqrt(2), -2.0/Math.sqrt(2)};
+			super.setVel(tempVel8);
+			super.step();
 			break;
 			
 		case 9:
-			// TODO: Move Down-Left
-			double[] tempVel7 = {-8.0/Math.sqrt(2), 8.0/Math.sqrt(2)};
-			super.setVel(tempVel7);
+			// TODO: Move Up // 9
+			double[] tempVel1 = {0.0, -2.0};
+			super.setVel(tempVel1);
+			super.step();
 			break;
 			
 		case 10:
-			// TODO: Move Left-Up
-			double[] tempVel8 = {-8.0/Math.sqrt(2), -8.0/Math.sqrt(2)};
-			super.setVel(tempVel8);
+			// TODO: Move Up-Right // 10
+			double[] tempVel5 = {2.0/Math.sqrt(2), -2.0/Math.sqrt(2)};
+			super.setVel(tempVel5);
+			super.step();
 			break;
 			
 		default:
@@ -121,6 +133,7 @@ public class CameraTargeter extends PinnedObject{
 	public void draw(Graphics g, GraphicsPositionTransformer gpt) {
 		if(debug) {
 			System.out.println(this);
+			System.out.println("Current Mode is: " + cameraMode);
 		}
 		
 		return;
