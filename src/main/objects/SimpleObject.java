@@ -25,8 +25,6 @@ public class SimpleObject extends GSObject{
 	private int ID; // Set from a private ID in the super class.
 	private Color color = Color.BLACK;
 	
-	private final double G = 500.0; // This is just a temporary spot for the gravitational constant.
-	
 	/**
 	 * No inital velocity or position constructor
 	 * @param mass Mass of this object
@@ -120,10 +118,26 @@ public class SimpleObject extends GSObject{
 		double magnitude = G * obj.getMass() / Math.pow(this.distance(obj), 2);
 		return dir.scalarProduct((magnitude));
 	}
-
+	
+	/**
+	 * Allows for the direct addition to the acceleration vector.
+	 * The intent of this function is to be used by child classes for specific behaviors.
+	 * @param addAcc A double array of acceleration to be added.
+	 * @return A double array representing the updated acceleration.
+	 */
+	protected double[] addAcc(double[] addAcc) {
+		acc.add(addAcc);
+		
+		return acc.toDoubleArray();
+	}
+		
 	@Override
 	public double getMass() {
 		return mass;
+	}
+	
+	public double getRadius() {
+		return radius;
 	}
 
 	@Override
@@ -134,6 +148,10 @@ public class SimpleObject extends GSObject{
 	@Override
 	public double[] getVel() {
 		return vel.toDoubleArray();
+	}
+	
+	public double[] getAcc() {
+		return acc.toDoubleArray();
 	}
 	
 	@Override
@@ -156,6 +174,14 @@ public class SimpleObject extends GSObject{
 	
 	public double getTimeStep() {
 		return timeStep;
+	}
+	
+	public Color getColor() {
+		return color;
+	}
+	
+	public void setRadius(double radius) {
+		this.radius = radius;
 	}
 	
 	public void setTimeStep(double timeStep) {

@@ -44,6 +44,19 @@ public class Vector2 implements Comparable<Vector2>{
 		NaNCheck();
 	}
 	
+	/**
+	 * A function that creates a vector from polar coordinates.
+	 * This is a function because @Vector2 already had a (double, double) constructor.
+	 * @param theta angle of vector
+	 * @param r magnitude of vector
+	 * @return A @Vector2 object with given dimensions.
+	 */
+	public static Vector2 polarVec(double theta, double r) {
+		double x = Math.cos(theta)*r; 
+		double y = Math.sin(theta)*r;
+		return new Vector2(x, y);
+	}
+	
 	
 	
 	// UTILITY METHODS

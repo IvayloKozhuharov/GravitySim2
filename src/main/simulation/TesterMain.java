@@ -7,6 +7,7 @@ import main.datastructures.*;
 import main.graphics.GSGraphics;
 import main.objects.GSObject;
 import main.objects.PinnedObject;
+import main.objects.PlayerObject;
 import main.objects.SimpleObject;
 
 public class TesterMain {
@@ -29,14 +30,16 @@ public class TesterMain {
 //		testObj2.setTimeStep(timeStep);
 
 		SimpleObject testObj1 = new SimpleObject(25, 10, new Vector2(300, 800), new Vector2(11, 0));
-		SimpleObject testObj2 = new SimpleObject(25, 10, new Vector2(300, 200), new Vector2(-7, 0));
+		SimpleObject testObj2 = new SimpleObject(25, 10, new Vector2(300, 200), new Vector2(-9, 0));
 		SimpleObject testObj3 = new SimpleObject(100, 40, new Vector2(300, 500), new Vector2(1, 0));
 //		PinnedObject testObj4 = new PinnedObject(0, 20, new Vector2(400, 600), true);
+		PlayerObject testObj5 = new PlayerObject(5, 10, new Vector2(500, 500), new Vector2(1, -10), 0, 5, Math.PI/12);
 		List<GSObject> objs = new ArrayList<GSObject>();
 		objs.add(testObj1);
 		objs.add(testObj2);
 		objs.add(testObj3);
 //		objs.add(testObj4);
+		objs.add(testObj5);
 		double timeStep = 0.005;
 		testObj1.setTimeStep(timeStep);
 		testObj1.setColor(Color.BLUE);
@@ -51,6 +54,9 @@ public class TesterMain {
 //		testObj4.setColor(Color.MAGENTA);
 //		double[] nVel = {10.0, 4.0};
 //		testObj4.setVel(nVel);
+		testObj5.setTimeStep(timeStep);
+		testObj5.setColor(Color.GREEN);
+		testObj5.setDebug(true);
 		
 //		System.out.println("FIRST CHECKPOINT!!!\n");
 //		for(GSObject obj : objs) {

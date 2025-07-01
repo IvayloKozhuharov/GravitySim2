@@ -17,6 +17,9 @@ public abstract class GSObject {
 
 	protected boolean debug = false;
 
+	protected final double G = 500.0; // This is just a temporary spot for the gravitational constant.
+									  // Maybe I should have it be changeable in some config file.
+
 	
 	
 	// ABSTRACT METHODS
