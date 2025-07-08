@@ -33,7 +33,7 @@ public class TesterMain {
 		SimpleObject testObj2 = new SimpleObject(25, 10, new Vector2(300, 200), new Vector2(-9, 0));
 		SimpleObject testObj3 = new SimpleObject(100, 40, new Vector2(300, 500), new Vector2(1, 0));
 //		PinnedObject testObj4 = new PinnedObject(0, 20, new Vector2(400, 600), true);
-		PlayerObject testObj5 = new PlayerObject(5, 10, new Vector2(500, 500), new Vector2(1, -10), 0, 5, Math.PI/12);
+		PlayerObject testObj5 = new PlayerObject(1, 10, new Vector2(500, 500), new Vector2(1, -10), 0, 5, Math.PI/8);
 		List<GSObject> objs = new ArrayList<GSObject>();
 		objs.add(testObj1);
 		objs.add(testObj2);
@@ -74,6 +74,7 @@ public class TesterMain {
 //		System.out.println(objs);
 		
 		GSGraphics graphics = new GSGraphics(1000, 2000, objs);
+		testObj5.registerControls(graphics);
 
 //		System.out.println("SECOND CHECKPOINT!!!\n");
 //		for(GSObject obj : objs) {

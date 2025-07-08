@@ -180,6 +180,20 @@ public class SimpleObject extends GSObject{
 		return color;
 	}
 	
+	protected void setMass(double mass) {
+		this.mass = mass;
+		if(Double.isNaN(mass)) {
+			mass = 0;
+		}
+	}
+	
+	protected void setVel(double[] nVel) {
+		if(nVel == null) {
+			return;
+		}
+		vel = new Vector2(nVel);
+	}
+	
 	public void setRadius(double radius) {
 		this.radius = radius;
 	}
