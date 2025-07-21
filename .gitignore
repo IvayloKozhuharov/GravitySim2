@@ -1,2 +1,4 @@
-/bin/.
+/bin
 hs_err_pid16104.log
+/target/
+/config

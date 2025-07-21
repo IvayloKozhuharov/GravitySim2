@@ -86,7 +86,7 @@ public class TesterMain {
 //		TimeKeeper slug = new TimeKeeper(objs, graphics, 100, 10);
 		Thread main = new Thread(slug);
 		main.start();
-		
+				
 //		System.out.println("Width: " + graphics.getFrame().getWidth() + ", Height: " + graphics.getFrame().getHeight());
 		
 //		try {

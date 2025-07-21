@@ -17,7 +17,7 @@ public class GraphicsPositionTransformer {
 	
 	
 	private double scale;
-	private CameraTargeter cam1;
+	private CameraTargeter cam1; // Stores the offset for the camera.
 	private List<GSObject> objs;
 	private GSGraphics graphics;
 	
@@ -189,6 +189,10 @@ public class GraphicsPositionTransformer {
 
 	}
 	
+	/**
+	 * This is another internal function that helps make direction key assignments less bulky 
+	 * and sets the velocity of the @CameraTargeter.
+	 */
 	private void directionKeyPress(KeyStroke key, String opName, boolean pressed, int direction) {
 		
 		// direction: 0, 1, 2, 3 = Up, Right, Down, Left

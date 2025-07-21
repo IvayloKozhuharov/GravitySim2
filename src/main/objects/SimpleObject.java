@@ -21,7 +21,7 @@ public class SimpleObject extends GSObject{
 	private Vector2 pos;
 	private Vector2 vel;
 	private Vector2 acc = new Vector2();
-	private double timeStep = 1.0; // Allows for adjustment for lower refresh rates. (Does not work as intended atm)
+//	private double timeStep = 1.0; // Allows for adjustment for lower refresh rates. (Does not work as intended atm)
 	private int ID; // Set from a private ID in the super class.
 	private Color color = Color.BLACK;
 	
@@ -50,6 +50,21 @@ public class SimpleObject extends GSObject{
 		this.radius = radius;
 		this.pos = pos;
 		this.vel = vel;
+		ID = super.getID();
+	}
+	
+	/**
+	 * This is a YAML input friendly version of the constructor for @SimpleObject.
+	 * @param mass Mass of this object
+	 * @param radius Radius of this object
+	 * @param pos a double array holding this object's position
+	 * @param vel a double array object holding an initial velocity for this object.
+	 */
+	public SimpleObject(double mass, double radius, double[] pos, double[] vel) {
+		this.mass = mass;
+		this.radius = radius;
+		this.pos = new Vector2(pos);
+		this.vel = new Vector2(vel);
 		ID = super.getID();
 	}
 	
@@ -172,9 +187,9 @@ public class SimpleObject extends GSObject{
 		return str.toString();
 	}
 	
-	public double getTimeStep() {
-		return timeStep;
-	}
+//	public double getTimeStep() {
+//		return timeStep;
+//	}
 	
 	public Color getColor() {
 		return color;
@@ -198,12 +213,12 @@ public class SimpleObject extends GSObject{
 		this.radius = radius;
 	}
 	
-	public void setTimeStep(double timeStep) {
-		if(timeStep == 0.0) {
-			throw new ArithmeticException("Cannot have a time step of 0!");
-		}
-		this.timeStep = timeStep;
-	}
+//	public void setTimeStep(double timeStep) {
+//		if(timeStep == 0.0) {
+//			throw new ArithmeticException("Cannot have a time step of 0!");
+//		}
+//		this.timeStep = timeStep;
+//	}
 	
 	public void setColor(Color nColor) {
 		color = nColor;

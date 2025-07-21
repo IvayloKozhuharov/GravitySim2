@@ -27,10 +27,11 @@ public class PlayerObject extends SimpleObject{
 //	private double thetaA;
 	
 	private double turnRate;
-	private boolean[] turnInput = {false, false};
+	private boolean[] turnInput = {false, false}; // Turning control bits
 	private double thrust;
-	private boolean thrusting = false;
-	private boolean massGenerating = false;
+	private boolean thrusting = false; // Thrust control bit
+	private boolean massGenerating = false; // Mass generator control bit
+	private double massGenScale = 10; // How much to multiply the mass of the object by when using mass generation.
 	
 	private KeyStroke[] keys = {KeyStroke.getKeyStroke("W"), KeyStroke.getKeyStroke("released W"),
 								KeyStroke.getKeyStroke("A"), KeyStroke.getKeyStroke("released A"),
@@ -122,9 +123,22 @@ public class PlayerObject extends SimpleObject{
 		
 	}
 	
+	public double getMassGenScl() {
+		return massGenScale;
+	}
+	
+	public void setMassGenScl(double massGenScale) {
+		this.massGenScale = massGenScale;
+	}
+	
+	/**
+	 * This function takes the key list (currently hard-coded into the class, but will soon be taken from a config file) and assigns
+	 * key bingdings and actions to each of these keys.
+	 * @param graphics The graphics window to which to assign the key bindings.
+	 */
 	public void registerControls(GSGraphics graphics) {
 		
-		AbstractAction thrustStart = new AbstractAction() {
+		AbstractAction thrustStart = new AbstractAction() { // W or applying acceleration forward.
 			
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
@@ -134,7 +148,7 @@ public class PlayerObject extends SimpleObject{
 			}
 		};
 		
-		AbstractAction thrustStop = new AbstractAction() {
+		AbstractAction thrustStop = new AbstractAction() { // W released or stop applying acceleration forward.
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -144,7 +158,7 @@ public class PlayerObject extends SimpleObject{
 			}
 		};
 		
-		AbstractAction turnLeft = new AbstractAction() {
+		AbstractAction turnLeft = new AbstractAction() { // A or turn left at turnRate.
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -154,7 +168,7 @@ public class PlayerObject extends SimpleObject{
 			}
 		};
 		
-		AbstractAction turnLeftStop = new AbstractAction() {
+		AbstractAction turnLeftStop = new AbstractAction() { // A released or stop turning left.
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -164,7 +178,7 @@ public class PlayerObject extends SimpleObject{
 			}
 		};
 		
-		AbstractAction turnRight = new AbstractAction() {
+		AbstractAction turnRight = new AbstractAction() { // D or turn right at turnRate.
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -174,7 +188,7 @@ public class PlayerObject extends SimpleObject{
 			}
 		};
 		
-		AbstractAction turnRightStop = new AbstractAction() {
+		AbstractAction turnRightStop = new AbstractAction() { // D released or stop turning right.
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -184,34 +198,34 @@ public class PlayerObject extends SimpleObject{
 			}
 		};
 		
-		AbstractAction massGenerate = new AbstractAction() {
+		AbstractAction massGenerate = new AbstractAction() { // SPACE or generate mass while respecting conservation of momentum.
 			
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				
 				if(!massGenerating) {
 					Vector2 tempV = new Vector2(getVel());
-					tempV.scalarProduct(0.1);
+					tempV.scalarProduct(1/massGenScale);
 					setVel(tempV.toDoubleArray());
-					setMass(getMass()*10);
-					thrust = thrust / 10;
+					setMass(getMass()*massGenScale);
+					thrust = thrust / massGenScale;
 					massGenerating = true;
 				}
 				
 			}
 		};
 		
-		AbstractAction massShed = new AbstractAction() {
+		AbstractAction massShed = new AbstractAction() { // SPACE released or return to regular mass while following conservation of momentum.
 			
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				
 				if(massGenerating) {
 					Vector2 tempV = new Vector2(getVel());
-					tempV.scalarProduct(10);
+					tempV.scalarProduct(massGenScale);
 					setVel(tempV.toDoubleArray());
-					setMass(getMass()/10);
-					thrust = thrust * 10;
+					setMass(getMass()/massGenScale);
+					thrust = thrust * massGenScale;
 					massGenerating = false;
 				}
 				
