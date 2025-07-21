@@ -65,7 +65,13 @@ public class YamlSimConfig {
 	        Yaml yaml = new Yaml(constructor);
 	        Iterable<Object> rawObjects = yaml.loadAll(input);
 	        
-	        SimConfig output = (SimConfig) rawObjects.iterator().next();
+	        Iterator<Object> itr = rawObjects.iterator();
+	        
+	        if(!itr.hasNext()) {
+	        	throw new RuntimeException("SimConfig is empty or incomplete. Please fix configuration file.");
+	        }
+	        
+	        SimConfig output = (SimConfig) itr.next();
 	        
 	        return output;
 
