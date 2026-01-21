@@ -77,6 +77,13 @@ class PhysicsUpdater implements Runnable {
 			itr.step();
 		}
 		
+		
+		// Collision Check
+		
+//		for(GSObject itr:objs) {
+//			
+//		}
+		
 	}
 	
 }
